@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoiceDub - AI Video Translation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1 class="logo">🎙️ VoiceDub</h1>
+        <p class="tagline">AI-Powered Video Translation & Dubbing</p>
+    </header>
+
+    <nav class="tab-nav">
+        <button class="tab-btn active" data-tab="upload">📤 Upload Video</button>
+        <button class="tab-btn" data-tab="movies">🎬 Movies</button>
+        <button class="tab-btn" data-tab="dramas">📺 Dramas</button>
+        <button class="tab-btn" data-tab="live">🔴 Live TV</button>
+    </nav>
+
+    <main>
+        <!-- Upload Tab -->
+        <div id="upload" class="tab-content active">
+            <div class="step-card">
+                <h2>Upload Your Video</h2>
+                <p>Upload any video file to translate and dub it into your language</p>
+                <div class="upload-area" onclick="document.getElementById('videoInput').click()">
+                    <input type="file" id="videoInput" accept="video/*" style="display:none">
+                    <p>📁 Click to upload or drag & drop</p>
+                    <p class="file-name" id="fileName"></p>
+                </div>
+                <select id="langSelect">
+                    <option value="ur-PK">Urdu</option>
+                    <option value="en-US">English</option>
+                    <option value="ar-SA">Arabic</option>
+                    <option value="hi-IN">Hindi</option>
+                    <option value="zh-CN">Chinese</option>
+                    <option value="ko-KR">Korean</option>
+                    <option value="ja-JP">Japanese</option>
+                </select>
+                <button id="processBtn" disabled>🚀 Process Video</button>
+                <div class="status-list" id="statusList"></div>
+                <div id="downloadArea"></div>
+            </div>
+        </div>
+
+        <!-- Movies Tab -->
+        <div id="movies" class="tab-content">
+            <div class="step-card">
+                <h2>Find Movies to Dub</h2>
+                <p>Search for movies and get links to watch them for free</p>
+                <input type="text" id="movieSearch" placeholder="Enter movie name...">
+                <button id="movieSearchBtn">🔍 Search Movies</button>
+                <div id="movieResults" class="search-results-grid"></div>
+            </div>
+        </div>
+
+        <!-- Dramas Tab -->
+        <div id="dramas" class="tab-content">
+            <div class="step-card">
+                <h2>Asian Dramas Collection</h2>
+                <p>Korean, Chinese, Japanese dramas - find where to watch them</p>
+                <input type="text" id="dramaSearch" placeholder="Enter drama name (e.g., Crash Landing You)...">
+                <button id="dramaSearchBtn">🔍 Search Dramas</button>
+                <div id="dramaResults" class="search-results-grid"></div>
+            </div>
+        </div>
+
+        <!-- Live TV Tab -->
+        <div id="live" class="tab-content">
+            <div class="step-card">
+                <h2>Live TV Streams</h2>
+                <p>Find live TV channels and streams</p>
+                <input type="text" id="liveSearch" placeholder="Enter channel or content name...">
+                <button id="liveSearchBtn">🔍 Search Live TV</button>
+                <div id="liveResults" class="search-results-grid"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>Powered by VoiceDub AI • Made with ❤️</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
